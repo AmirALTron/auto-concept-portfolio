@@ -1,0 +1,819 @@
+/* 1. Шрифт и основные цвета. Меняй --accent, --paper и --ink в :root. */
+@font-face {
+  font-family: ConceptDisplay;
+  src: url('../assets/fonts/oswald.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+}
+:root {
+  --accent: #c0fa46;
+  --paper: #f5f6f1;
+  --ink: #131615;
+  --edge: clamp(24px, 5.55vw, 124px);
+  --head: clamp(76px, 10.8svh, 104px);
+  font:
+    16px/1.45 Arial,
+    'Helvetica Neue',
+    sans-serif;
+  color: var(--ink);
+  background: var(--ink);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: var(--head);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid #2698d7;
+  outline-offset: 5px;
+}
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+svg {
+  vertical-align: middle;
+}
+.symbols {
+  width: 0;
+  height: 0;
+  position: absolute;
+  overflow: hidden;
+}
+/* 2. Общие элементы: иконки, отступы, ссылки и кнопки. */
+.icon {
+  width: 1.28em;
+  height: 1.28em;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.edge {
+  margin-inline: var(--edge);
+}
+.skip {
+  position: fixed;
+  left: var(--edge);
+  top: -5rem;
+  padding: 1rem;
+  background: var(--accent);
+  z-index: 11;
+}
+.skip:focus-visible {
+  top: 0;
+}
+h1,
+h2 {
+  font:
+    700 clamp(3rem, 5.6vw, 7.3rem) / 1 ConceptDisplay,
+    Impact,
+    'Arial Narrow',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+}
+em {
+  color: var(--accent);
+  font-style: normal;
+}
+.button,
+.chip,
+.request,
+.copy,
+.phone,
+.wordmark,
+.options,
+.rating,
+.stars,
+.timecode,
+.tag,
+.play,
+.backup,
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+}
+.button,
+.chip,
+.request,
+.copy,
+.play,
+.dismiss {
+  justify-content: center;
+  transition:
+    background 0.22s,
+    color 0.22s,
+    border-color 0.22s,
+    transform 0.22s;
+}
+.button,
+.chip {
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -0.022em;
+  border-radius: 100px;
+  gap: 0.65em;
+}
+.button {
+  min-height: clamp(55px, 4.35vw, 73px);
+  padding: 0 1.8em;
+  font-size: clamp(1.025rem, 1.22vw, 1.375rem);
+}
+.button .icon {
+  width: 1.37em;
+  height: 1.37em;
+}
+.chip {
+  min-height: 45px;
+  padding: 0 1.32em;
+  font-size: 0.95rem;
+  gap: 0.53em;
+  border: 1px solid #fff9;
+}
+.bright {
+  background: var(--accent);
+  color: #11160c;
+}
+.button:active,
+.chip:active,
+.play:active {
+  transform: scale(0.97);
+}
+/* 3. Шапка сайта: логотип, навигация, телефон и кнопка меню. */
+.mast {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 6;
+  color: #fff;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.bar {
+  height: var(--head);
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.4vw, 48px);
+  border-bottom: 1px solid #ffffff3d;
+}
+.mast.solid,
+.mast.expanded {
+  background: #121514f7;
+  box-shadow: 0 4px 14px #0001;
+}
+.mast.solid {
+  transition: none;
+  background: #171a19;
+}
+.mast.solid .bar,
+.mast.expanded .bar {
+  border-color: transparent;
+}
+.wordmark {
+  gap: 0.44em;
+  flex: none;
+  line-height: 1;
+  font-size: clamp(1.48rem, 1.93vw, 2.42rem);
+}
+.wordmark svg {
+  color: var(--accent);
+  width: 1.68em;
+  height: 1.15em;
+}
+.wordmark span {
+  font:
+    700 1em/1 ConceptDisplay,
+    Impact,
+    sans-serif;
+  transform: skewX(-11deg) scaleX(1.17);
+  transform-origin: left center;
+  letter-spacing: 0.002em;
+  margin-right: 0.81em;
+  text-transform: uppercase;
+}
+nav {
+  display: flex;
+  gap: clamp(21px, 2.6vw, 56px);
+  margin-left: clamp(1.8rem, 5vw, 7rem);
+  font-size: clamp(0.95rem, 1.1vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+nav a,
+.phone,
+footer > a:last-child {
+  transition: color 0.2s;
+}
+.phone {
+  margin-left: auto;
+  font-size: clamp(1.02rem, 1.3vw, 1.46rem);
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  gap: 0.68em;
+}
+.phone .icon {
+  width: 1.03em;
+  height: 1.03em;
+}
+.route {
+  backdrop-filter: blur(16px);
+  background: #12141025;
+}
+.burger {
+  display: none;
+}
+/* 4. Первый экран: фон, слои, заголовок и шкала киноэпизодов. */
+.story {
+  position: relative;
+  background: #101313;
+  color: white;
+}
+.stage {
+  height: 100vh;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0d1010;
+  display: grid;
+  grid-template-rows: var(--head) 1fr auto;
+}
+.camera,
+.shade,
+.shot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.camera {
+  z-index: -3;
+  overflow: hidden;
+  left: 6%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 17%);
+  mask-image: linear-gradient(to right, transparent, #000 17%);
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.shot:first-child {
+  opacity: 1;
+  object-position: 58% 47%;
+}
+.shade {
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(6, 9, 10, 0.79),
+      rgba(6, 9, 10, 0.3) 13%,
+      transparent 29%,
+      transparent 63%,
+      rgba(4, 6, 6, 0.83) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(8, 11, 11, 0.77),
+      rgba(9, 12, 12, 0.58) 24%,
+      rgba(10, 12, 12, 0.22) 46%,
+      transparent 66%
+    );
+}
+.stage.inside .shade {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(6, 9, 10, 0.8),
+      transparent 30%,
+      transparent 63%,
+      rgba(4, 6, 6, 0.88)
+    ),
+    linear-gradient(to right, #080b0ceb, #080b0c9c 32%, #080b0c1a 63%, transparent 75%);
+}
+.center {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 3.55svh, 46px);
+  margin-top: 2.5svh;
+}
+.rating {
+  gap: 0.53em;
+  font-size: clamp(0.91rem, 1.075vw, 1.22rem);
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+}
+.stars {
+  gap: 0.16em;
+  color: var(--accent);
+}
+.stars svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.rating strong {
+  font-size: 1.075em;
+  letter-spacing: -0.025em;
+  margin-left: 0.23em;
+}
+.rating > span:last-child {
+  font-weight: 500;
+  padding-left: 0.8em;
+  margin-left: 0.18em;
+  border-left: 1px solid #fff8;
+}
+.titling {
+  width: min(55vw, 105svh);
+  display: grid;
+}
+.scene {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 2.85svh, 32px);
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75em);
+}
+.scene.current {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.scene h1,
+.scene h2 {
+  font-size: clamp(4.5rem, min(7.5vw, 13svh), 11rem);
+  line-height: 0.979;
+  letter-spacing: -0.01em;
+}
+.scene p {
+  font-size: clamp(1.03rem, min(1.44vw, 2.65svh), 1.6rem);
+  letter-spacing: -0.018em;
+  line-height: 1.37;
+  font-weight: 400;
+  max-width: 22em;
+  text-wrap: pretty;
+  color: #f2f3f2;
+}
+.console {
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 40px);
+  padding-bottom: clamp(22px, 4.7svh, 68px);
+  padding-top: 1.25rem;
+}
+.play {
+  border: 1px solid #fff9;
+  background: #ffffff0b;
+  backdrop-filter: blur(9px);
+  border-radius: 100%;
+  height: clamp(44px, 3.75vw, 66px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+.play .icon {
+  width: 42%;
+  height: 42%;
+}
+.chapters {
+  display: flex;
+  gap: clamp(10px, 1vw, 20px);
+  width: min(58vw, 1040px);
+}
+.chapters button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  gap: 0.83rem;
+  font-size: clamp(0.9rem, 1.1vw, 1.24rem);
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  font-weight: 500;
+  min-height: 48px;
+  color: #ffffffbf;
+  transition: color 0.22s;
+}
+.chapters button::before,
+.chapters button::after {
+  content: '';
+  height: 3px;
+  background: #ffffff4d;
+  width: 100%;
+  border-radius: 2px;
+}
+.chapters button::after {
+  background: var(--accent);
+  position: absolute;
+  top: calc(50% - (1.3em + 0.83rem + 3px) / 2);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left;
+}
+.chapters button[aria-current] {
+  color: var(--accent);
+}
+.chapters button[aria-current]::before {
+  background: #c0fa465c;
+}
+.timecode {
+  margin-left: auto;
+  font-size: clamp(0.9rem, 1.08vw, 1.2rem);
+  font-variant-numeric: tabular-nums;
+  gap: 0.68em;
+  white-space: nowrap;
+}
+.timecode .divider {
+  color: #ffffff65;
+}
+.timecode .total {
+  color: #ffffffb8;
+}
+/* 5. Секция основных направлений: фото и раскрывающиеся строки. */
+.services,
+.contact-layout {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 9%;
+  padding-block: clamp(68px, 8.75vw, 180px);
+}
+.service-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.tag {
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  margin-bottom: 1.3rem;
+}
+.tag::before {
+  content: '';
+  width: 32px;
+  height: 4px;
+  transform: skewX(-26deg);
+  background: #79a020;
+}
+.service-photo {
+  margin-top: clamp(26px, 3vw, 52px);
+  width: 100%;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  background: #d6d7d4;
+  border-radius: 6px;
+}
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.catalog {
+  align-self: center;
+  overflow-anchor: none;
+  border-bottom: 1px solid #bfc2bd;
+}
+details {
+  border-top: 1px solid #bfc2bd;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(1.35rem, 2.12vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  padding: 0.84em 0;
+  line-height: 1.13;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary .icon {
+  width: 1.22em;
+  height: 1.22em;
+  padding: 0.17em;
+  stroke-width: 1.55;
+  border-radius: 50%;
+  transition:
+    transform 0.28s,
+    background 0.25s;
+}
+details[open] summary .icon {
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+details p,
+.sheet > p,
+.direct p {
+  font-size: clamp(1rem, 1.22vw, 1.35rem);
+  line-height: 1.52;
+  letter-spacing: -0.012em;
+  color: #484d49;
+}
+details p {
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.request {
+  font-weight: 600;
+  gap: 0.5em;
+  letter-spacing: -0.02em;
+  color: #182315;
+  border-bottom: 1px solid #182315;
+  padding: 0.1em 0 0.22em;
+  margin: 1.22em 0 1.75em;
+}
+/* 6. Контакты и подвал. */
+.contacts {
+  background: #121514;
+  color: white;
+}
+.contacts .tag::before {
+  background: var(--accent);
+}
+.contacts h2 {
+  font-size: min(5.1vw, 7.1rem);
+}
+.contact-layout {
+  padding-block: clamp(68px, 7vw, 138px);
+  align-items: end;
+}
+.contact-layout > div:first-child > p {
+  font-size: clamp(1.3rem, 1.88vw, 2.3rem);
+  line-height: 1.32;
+  letter-spacing: -0.035em;
+  margin: 1.4rem 0 2.2rem;
+}
+.direct > a {
+  display: inline-block;
+  font-size: clamp(2rem, 3.65vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.056em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.direct p {
+  color: #c1c6c3;
+  max-width: 23em;
+  margin: 1.45rem 0 2.2rem;
+}
+.options {
+  gap: 0.72rem;
+}
+.options .chip {
+  min-height: clamp(51px, 4.35vw, 73px);
+  font-size: clamp(1rem, 1.22vw, 1.375rem);
+  background: #ffffff05;
+  border-color: #fff6;
+}
+.options .chip .icon {
+  color: var(--accent);
+}
+footer {
+  border-top: 1px solid #ffffff30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 2.38rem 0;
+}
+footer small {
+  color: #b4bab7;
+  font-size: 0.83rem;
+}
+footer > a:last-child {
+  font-weight: 500;
+}
+/* 7. Модальное окно записи: поля, кнопки мессенджеров, закрытие. */
+dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: 20px;
+  max-height: 92dvh;
+  width: min(510px, 94vw);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #050807a8;
+  backdrop-filter: blur(7px);
+}
+.sheet {
+  padding: clamp(24px, 3vw, 42px);
+}
+.sheet h2 {
+  font-size: clamp(2.15rem, 4vw, 3rem);
+}
+.sheet .tag {
+  margin-bottom: 1.65rem;
+}
+.sheet > p {
+  font-size: 1rem;
+  margin: 0.75rem 0 1.4rem;
+}
+.dismiss {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  border: 1px solid #c5c6c1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.sheet label,
+.sheet input,
+.sheet textarea,
+.sheet select {
+  width: 100%;
+}
+.sheet label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 15px 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+label span {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #686e6a;
+}
+input,
+textarea,
+select {
+  border: 1px solid #ced0cb;
+  outline: none;
+  border-radius: 9px;
+  padding: 0.78em 0.85em;
+  background: white;
+  line-height: 1.34;
+  font-size: 1rem;
+}
+textarea {
+  resize: vertical;
+  vertical-align: middle;
+}
+.select {
+  position: relative;
+}
+.select::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  width: 0.44rem;
+  height: 0.44rem;
+  transform: rotate(45deg);
+  right: 1.15rem;
+  top: 39%;
+}
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #617c27;
+  outline: 2px solid #aed64d70;
+  outline-offset: 1px;
+}
+.sheet .options {
+  width: 100%;
+  margin-top: 1.4rem;
+}
+.sheet .options .button {
+  flex: 1;
+  min-height: 53px;
+  padding: 0 0.6em;
+  font-size: 1rem;
+  background: var(--ink);
+  color: white;
+}
+.sheet .options .button:last-child {
+  color: var(--ink);
+  background: var(--accent);
+}
+.backup {
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.91rem;
+  margin: 1.15em 0 1.5em;
+  color: #4a4e48;
+}
+.copy {
+  gap: 6px;
+  font-size: 0.8625rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.call-instead {
+  display: block;
+  text-align: center;
+  padding-top: 1.3em;
+  border-top: 1px solid #cfd2cd;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* 8. Реакция элементов на наведение мышью. */
+@media (hover: hover) {
+  .bright:hover,
+  .sheet .options .button:last-child:hover {
+    background: #d7ff89;
+    transform: translateY(-2px);
+  }
+  .play:hover,
+  .chip:hover,
+  .options .chip:hover {
+    background: #fff;
+    color: var(--ink);
+    border-color: white;
+  }
+  .options .chip:hover .icon {
+    color: inherit;
+  }
+  .rating:hover span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  nav a:hover,
+  .phone:hover,
+  .chapters button:hover,
+  footer > a:hover,
+  .direct > a:hover {
+    color: var(--accent);
+  }
+  summary:hover .icon,
+  .dismiss:hover {
+    background: #dfe3d9;
+  }
+  .request:hover,
+  .copy:hover {
+    color: #567100;
+  }
+  .sheet .button:first-child:hover {
+    background: #313832;
+  }
+}

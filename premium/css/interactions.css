@@ -1,0 +1,187 @@
+/* Микроанимации: подчёркивание меню, раскрытие направлений, появление секций и формы. Контент доступен без эффектов. */
+:root {
+  --ui-curve: cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+#navigation a {
+  position: relative;
+  white-space: nowrap;
+}
+#navigation a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.36em;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.19s var(--ui-curve);
+}
+#navigation a:focus-visible::after {
+  transform: scaleX(1);
+}
+:is(.button, .request, .chip, .copy, .phone) .icon {
+  transition: transform 0.19s var(--ui-curve);
+}
+:is(.button, .request, .chip, .copy):focus-visible .icon {
+  transform: translateX(2px);
+}
+#services summary {
+  position: relative;
+  isolation: isolate;
+  border-radius: 4px;
+  transition: padding-inline 0.18s var(--ui-curve);
+}
+#services summary::before {
+  content: '';
+  position: absolute;
+  inset: 2px 0;
+  z-index: -1;
+  background: #e4edcf;
+  border-radius: 3px;
+  opacity: 0;
+  transform: scaleX(0.96);
+  transform-origin: left;
+  transition:
+    opacity 0.15s,
+    transform 0.19s var(--ui-curve);
+}
+#services summary:focus-visible::before {
+  opacity: 1;
+  transform: none;
+}
+#services summary:focus-visible {
+  padding-inline: 0.35em;
+}
+.service-photo {
+  position: relative;
+}
+.service-photo img {
+  display: block;
+}
+.service-photo .photo-dissolve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  #services details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 0.21s var(--ui-curve),
+      opacity 0.18s,
+      content-visibility 0.21s allow-discrete;
+  }
+  #services details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  #navigation a:hover::after {
+    transform: scaleX(1);
+  }
+  :is(.button, .request, .chip, .copy, .phone):hover .icon {
+    transform: translateX(2px);
+  }
+  #services summary:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+  #services summary:hover {
+    padding-inline: 0.35em;
+  }
+  #services summary:hover .icon {
+    background: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes studio-arrive {
+    from {
+      opacity: 0.55;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes studio-sheet {
+    from {
+      opacity: 0.6;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .studio-arrive {
+    animation: studio-arrive 0.36s var(--ui-curve) backwards;
+  }
+  #services .catalog.studio-arrive,
+  .contact-layout .direct.studio-arrive {
+    animation-delay: 40ms;
+  }
+  #booking[open] .sheet {
+    animation: studio-sheet 0.19s var(--ui-curve);
+  }
+}
+@media (max-width: 760px) {
+  html.has-studio-ui #navigation {
+    display: block;
+    max-height: calc(100dvh - var(--head));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.17s,
+      transform 0.22s var(--ui-curve),
+      visibility 0s linear 0.22s;
+  }
+  html.has-studio-ui .expanded #navigation {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+  #navigation a::after {
+    inset: auto auto 9px 0;
+    width: 28px;
+  }
+  html:not(.has-studio-ui) .mast {
+    position: relative;
+    background: var(--ink);
+  }
+  html:not(.has-studio-ui) .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    gap: 12px;
+  }
+  html:not(.has-studio-ui) #navigation {
+    order: 1;
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 12px;
+    background: none;
+    font-size: 0.95rem;
+  }
+  html:not(.has-studio-ui) #navigation a {
+    border: 0;
+    padding: 3px 0;
+  }
+  html:not(.has-studio-ui) .burger {
+    display: none;
+  }
+}

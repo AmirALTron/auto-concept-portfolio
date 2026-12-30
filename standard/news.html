@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Советы — AUTO / CONCEPT</title>
+<meta name="description" content="Концепция сайта автосервиса: адаптивный дизайн, каталог услуг и демонстрационная запись."><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="demo.css"><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="news.css">
+</head><body class="news-page">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M7.4 3H4a2 2 0 0 0-2 2.3A19 19 0 0 0 18.7 22a2 2 0 0 0 2.3-2v-3.5l-5-2-2.2 2.2a17 17 0 0 1-6.5-6.5L9.5 8z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</defs></svg>
+<header id="start"><a class="logo" href="index.html"><svg aria-hidden="true" viewBox="0 0 64 42"><path d="M32 2 62 40H49L32 16 15 40H2Z M24 33H40L45 40H19Z" fill="currentColor" stroke="none"/></svg>AUTO / CONCEPT</a>
+<nav id="nav"><a href="index.html#services">Услуги</a><a href="prices.html">Цены</a><a class="current" aria-current="page" href="news.html">Советы</a><a href="index.html#reviews">Как работаем</a><a href="#contacts">Контакты</a></nav>
+<span class="tel">Портфолио · Демо</span>
+<button type="button" id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></header>
+<aside class="demo-strip" aria-label="Статус сайта"><div class="demo-strip-inner"><p><strong>Демонстрационная версия.</strong> Самостоятельная дизайн-концепция.</p><button class="demo-open" type="button" data-demo-open hidden>О демоверсии</button></div><noscript><p class="demo-noscript">Это самостоятельная концепция для портфолио. Все цены условные; запись не отправляется. Не публичная оферта.</p></noscript></aside>
+
+<main id="main" class="news-main">
+  <div class="overline news-crumb"><span><i aria-hidden="true"></i><a href="index.html">Главная</a><span aria-hidden="true">/</span>Советы</span><span>AUTO / CONCEPT · Демо</span></div>
+  <div class="news-heading">
+    <h1>Советы<span>.</span></h1>
+    <p>Редакционные заметки<br>для автомобилистов.</p>
+  </div>
+  <div class="news-toolbar">
+    <strong>4 публикации</strong>
+    <label class="news-sort" hidden><span>Порядок</span><select id="news-sort"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option></select></label>
+    <span class="route news-source">Редакция · демо</span>
+  </div>
+  <p class="news-photo-note">Иллюстративные фотографии, не фотографии автосервиса.</p>
+  <section class="news-catalog" aria-labelledby="news-catalog-title">
+    <h2 class="news-sr-title" id="news-catalog-title">Публикации автосервиса</h2>
+    <div class="news-grid" id="news-list"><article class="news-card" id="article-1">
+  <figure class="news-photo">
+    <img src="news-winter.webp" width="960" height="540" alt="Автомобиль, покрытый снегом." fetchpriority="high">
+    <figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:Car_covered_in_snow,_2022-01-17.jpg" target="_blank" rel="noopener noreferrer">Gregory Karastergios</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Кадрировано, ч/б.</figcaption>
+  </figure>
+  <div class="news-content">
+    <div class="news-meta"><time datetime="2026-12-10">10 декабря 2026</time><span>Сезонный уход</span></div>
+    <h3>Чек-лист перед зимой</h3>
+    <p class="news-lead">Перед похолоданием проверьте состояние шин, стеклоочистителей и аккумулятора.</p>
+    <details>
+      <summary><span class="open-label">Подробнее</span><span class="close-label">Свернуть</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="news-full"><p>Перед поездкой убедитесь, что стёкла чистые, жидкости подходят для температуры, а шины имеют достаточный протектор. При сомнениях обратитесь к специалисту.</p></div>
+    </details>
+  </div>
+</article><article class="news-card" id="article-2">
+  <figure class="news-photo">
+    <img src="news-diagnostics.webp" width="960" height="540" alt="Рука с диагностическим разъёмом OBD2 в салоне автомобиля." decoding="async">
+    <figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:Man_holding_Obd2_jack_for_car_software_diagnostic.jpg" target="_blank" rel="noopener noreferrer">Nenad Stojkovic</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Кадрировано, ч/б.</figcaption>
+  </figure>
+  <div class="news-content">
+    <div class="news-meta"><time datetime="2026-11-18">18 ноября 2026</time><span>Диагностика</span></div>
+    <h3>Когда стоит проверить автомобиль</h3>
+    <p class="news-lead">Новые звуки, индикаторы ошибок или изменение поведения машины — повод записаться на диагностику.</p>
+    <details>
+      <summary><span class="open-label">Подробнее</span><span class="close-label">Свернуть</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="news-full"><p>Запишите, когда проявляется симптом: на холодном двигателе, при разгоне или торможении. Такая информация помогает мастеру выбрать направление проверки.</p></div>
+    </details>
+  </div>
+</article><article class="news-card" id="article-3">
+  <figure class="news-photo">
+    <img src="news-repair.webp" width="960" height="540" alt="Детали двигателя автомобиля крупным планом." loading="lazy">
+    <figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:Old_car_engine_showing_various_parts_and_tools_during_maintenance_work_in_a_garage.jpg" target="_blank" rel="noopener noreferrer">Shixart1985 / Nenad Stojković</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Кадрировано, ч/б.</figcaption>
+  </figure>
+  <div class="news-content">
+    <div class="news-meta"><time datetime="2026-10-25">25 октября 2026</time><span>Обслуживание</span></div>
+    <h3>Что входит в плановое ТО</h3>
+    <p class="news-lead">У каждой модели есть свой график обслуживания: сверяйтесь с руководством автомобиля.</p>
+    <details>
+      <summary><span class="open-label">Подробнее</span><span class="close-label">Свернуть</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="news-full"><p>Проверьте рекомендуемый интервал замены масла и фильтров. Записывайте пробег и работы в журнале обслуживания.</p></div>
+    </details>
+  </div>
+</article><article class="news-card" id="article-4">
+  <figure class="news-photo">
+    <img src="news-tyres.webp" width="496" height="279" alt="Снятие автомобильного колеса пневмогайковёртом." loading="lazy">
+    <figcaption>Фото: <a href="https://www.pexels.com/photo/grayscale-photo-of-person-changing-car-tire-with-an-air-wrench-8986133/" target="_blank" rel="noopener noreferrer">Artem Podrez</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>. Кадрировано, ч/б.</figcaption>
+  </figure>
+  <div class="news-content">
+    <div class="news-meta"><time datetime="2026-10-07">7 октября 2026</time><span>Шины</span></div>
+    <h3>Подготовка к смене колёс</h3>
+    <p class="news-lead">Сезонная смена шин — время оценить их состояние и давление.</p>
+    <details>
+      <summary><span class="open-label">Подробнее</span><span class="close-label">Свернуть</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="news-full"><p>Осмотрите боковины и протектор, проверьте давление по руководству автомобиля. Если заметили повреждения, не откладывайте профессиональный осмотр.</p></div>
+    </details>
+  </div>
+</article></div>
+    <details class="news-image-credits"><summary>Об источниках изображений</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Car_covered_in_snow,_2022-01-17.jpg" target="_blank" rel="noopener noreferrer" lang="en">Car covered in snow, 2022-01-17</a> — Gregory Karastergios. <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Кадрирование, конвертация в WebP, чёрно-белая обработка при отображении.</li><li><a href="https://commons.wikimedia.org/wiki/File:Man_holding_Obd2_jack_for_car_software_diagnostic.jpg" target="_blank" rel="noopener noreferrer" lang="en">Man holding Obd2 jack for car software diagnostic</a> — Nenad Stojkovic. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Кадрирование, конвертация в WebP, чёрно-белая обработка при отображении.</li><li><a href="https://commons.wikimedia.org/wiki/File:Old_car_engine_showing_various_parts_and_tools_during_maintenance_work_in_a_garage.jpg" target="_blank" rel="noopener noreferrer" lang="en">Old car engine showing various parts and tools during maintenance work in a garage</a> — Shixart1985 / Nenad Stojković. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Кадрирование, конвертация в WebP, чёрно-белая обработка при отображении.</li><li><a href="https://www.pexels.com/photo/grayscale-photo-of-person-changing-car-tire-with-an-air-wrench-8986133/" target="_blank" rel="noopener noreferrer" lang="en">Grayscale Photo of Person Changing Car Tire With an Air Wrench</a> — Artem Podrez. <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>. Кадрирование, конвертация в WebP, чёрно-белая обработка при отображении.</li></ul></details>
+  </section>
+</main>
+<footer id="contacts"><div class="wrap top"><div><h2>О проекте</h2><p>Самостоятельная дизайн-концепция автосервиса.<br>Не представляет действующую организацию.</p><a class="route footer-news" href="news.html">Советы <svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div><span class="tel">Демонстрационная запись</span><button class="btn book" type="button" aria-haspopup="dialog">Попробовать запись</button></div></div></footer>
+<p class="demo-footer">Концепция для портфолио. <a href="credits.html">Источники фото</a> · <button class="demo-open" type="button" data-demo-open hidden>О сайте</button></p>
+<div class="sticky"><button class="btn book" type="button" aria-haspopup="dialog">Записаться ↗</button><a class="route map" href="#contacts">О проекте <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<dialog class="booking-dialog" aria-labelledby="title" aria-describedby="booking-intro">
+<button type="button" aria-label="Закрыть" id="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<div class="booking-head">
+  <span class="tag"><i aria-hidden="true"></i> AUTO / CONCEPT · Демо</span>
+  <h2 id="title">Запись в сервис<span>.</span></h2>
+  <p id="booking-intro">Попробуйте интерфейс записи — заявка никуда не отправится.</p>
+</div>
+<label for="topic" id="topic-label">Услуга</label><div class="topic-picker"><select id="topic"></select></div>
+<div class="fields"><div><label for="car">Автомобиль</label><input id="car" maxlength="60" placeholder="Kia Rio, 2019"></div><div><label for="when">Удобное время</label><input id="when" maxlength="60" placeholder="Завтра с 14:00"></div></div>
+<label for="message">Текст сообщения</label><textarea aria-describedby="message-note" rows="4" maxlength="800" id="message"></textarea>
+<div class="booking-send"><p class="note" id="message-note">Демо: черновик формируется локально. Никакие данные не отправляются.</p>
+<div class="chats"><button type="button" class="btn telegram" id="preview">Предпросмотр заявки</button><button type="button" class="btn whatsapp" id="copy">Скопировать текст</button></div><p class="note" id="preview-status" aria-live="polite"></p></div></dialog>
+<script src="site.js"></script>
+
+<script>
+const newsSort = document.getElementById('news-sort');
+const newsList = document.getElementById('news-list');
+newsSort.closest('.news-sort').hidden = false;
+newsSort.addEventListener('change', () => {
+ const direction = newsSort.value === 'newest' ? -1 : 1;
+ const posts = Array.from(newsList.children);
+ posts.sort((a,b) => direction * a.querySelector('time').dateTime.localeCompare(b.querySelector('time').dateTime));
+ newsList.append(...posts);
+});
+</script>
+<script src="demo.js" defer></script></body></html>

@@ -1,0 +1,134 @@
+/* Swiss catalogue — uses the same Inter fonts, page grid and colours as the home page. */
+.prmain{min-width:0}
+.prmain .overline,.prmain .mobilecat>span,.prmain .labels,.prmain .results{
+ font:11px/1.35 "Liberation Mono",Consolas,monospace;letter-spacing:.035em;text-transform:uppercase;
+}
+.prmain .overline{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted);margin:26px 0 0}
+.overline-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.overline-path i{width:8px;height:8px;background:var(--green);flex:none}
+.overline-path a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.overline-path span:last-child{color:var(--green)}
+.prhero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:13px 0 24px}
+.prhero h1{font-size:clamp(64px,10.4vw,160px);font-weight:700;line-height:1;letter-spacing:-.083em;margin:0;min-width:0}
+.prhero h1 span{color:var(--green)}
+.prfacts{border-left:2px solid var(--green);padding-left:12px;margin:0 0 8px;flex-shrink:0;font-size:15px;line-height:1.35;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.price-source{display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;color:var(--muted);font-size:12px;line-height:1.45;margin:0 0 18px}
+.price-source a{text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.catalog{display:grid;grid-template-columns:minmax(180px,23%) minmax(0,1fr);gap:clamp(26px,4.4vw,78px);border-top:2px solid var(--ink);padding-top:22px;position:relative}
+.catbar{position:sticky;top:17px;align-self:start;max-height:calc(100vh - 34px);overflow:auto;scrollbar-width:thin;padding-bottom:4px}
+.catbar>p{color:var(--ink);font-size:clamp(17px,1.35vw,19px);font-weight:700;letter-spacing:-.03em;line-height:1.25;margin:1px 0 16px}
+.cat{display:block;width:100%;min-height:44px;padding:11px 9px;text-align:left;border-top:1px solid var(--line);border-left:2px solid transparent;font-size:clamp(15px,1.15vw,16px);font-weight:400;line-height:1.38;letter-spacing:-.02em}
+.cat:first-child{font-weight:700}
+.cat.on{color:var(--green);font-weight:700;background:#e3f0e9;border-left-color:var(--green)}
+.cat:focus-visible{outline-offset:-2px;background:#e3f0e9}
+.listpane{min-width:0}
+.price-controls{position:sticky;top:0;background:#fff;z-index:2;padding:0 0 14px}
+.mobilecat{display:none}
+.searchbox{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ink);padding:0 2px 6px}
+.searchbox input{border:0;background:transparent;padding:0 5px;min-width:0;width:100%;height:44px;font-size:17px}
+.searchbox input::placeholder{color:var(--muted)}
+.searchbox svg{width:21px;height:21px;color:var(--ink)}
+.searchbox:focus-within{box-shadow:0 1px var(--green);border-color:var(--green)}
+.searchbox input:focus-visible{outline:0}
+.prmain .results{color:var(--muted);font-size:10px;padding:8px 0 0;min-height:22px}
+.prgroup{margin:0 0 33px}
+.prtitle{display:block}
+.prtitle h2{color:var(--ink);font-size:clamp(26px,3vw,44px);line-height:1.04;letter-spacing:-.065em;font-weight:700;min-width:0;overflow-wrap:anywhere;margin:0}
+.labels,.prrow{display:grid;grid-template-columns:minmax(0,1fr) max-content 44px;gap:12px;align-items:center}
+.prmain .labels{color:var(--muted);font-size:10px;padding:17px 12px 8px}
+.labels b{font-weight:400}
+.labels b:last-child{justify-self:end}
+.prrow{position:relative;border-top:1px solid var(--line);min-height:52px;font-size:15px;line-height:1.35;letter-spacing:-.015em;padding:3px 12px;transition:background-color .16s ease,transform .16s ease}
+.prrow:has(.book:focus-visible){background:#e3f0e9;transform:translateY(-1px);z-index:1}
+.service-name{min-width:0;overflow-wrap:anywhere}
+.price-value{font-size:16px;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.price-value strong{font-weight:700}
+.price-value .unit{display:block;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:normal}
+.price-value .unknown{font-size:13px;color:var(--green);letter-spacing:-.025em}
+.prrow .book{display:grid;place-items:center;min-height:44px;min-width:44px;color:var(--green);border:1px solid transparent;border-radius:4px;touch-action:manipulation;transition:background-color .16s ease,color .16s ease}
+.prrow .book svg{width:17px;height:17px;transition:transform .18s ease}
+.prrow .book:focus-visible{outline-offset:2px;border-color:var(--green);background:var(--green);color:white}
+.prrow .book:active svg{transform:translate(1px,-1px)}
+.wheel-control{display:flex;align-items:center;gap:14px;margin:14px 0 0;color:var(--muted);font-size:13px}
+.wheel-control select{min-width:90px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font-weight:700;font-size:16px}
+.wheel-note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.empty-state{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0}
+.empty-state b{font-weight:700;font-size:22px;letter-spacing:-.04em}
+.empty-state p{margin:7px 0;color:var(--muted);font-size:14px}
+.empty-state button{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px;padding:5px 0}
+.help{margin:10px 0 45px;padding:20px 0;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.help b{font-size:20px;letter-spacing:-.05em}
+.help p{font-size:14px;color:var(--muted);margin-top:5px}
+.help .btn{min-height:44px;flex-shrink:0}
+@media (hover:hover) and (pointer:fine){
+ .cat:hover{color:var(--green);background:var(--light)}
+ .cat.on:hover{background:#e3f0e9}
+ .prrow:hover{background:#e3f0e9;transform:translateY(-1px);z-index:1}
+ .prrow:hover .book{background:var(--green);color:white;border-color:var(--green)}
+ .prrow:hover .book svg{transform:translate(2px,-2px)}
+}
+@media(max-width:900px){
+ .catalog{gap:26px}
+ .prhero h1{font-size:clamp(61px,10.4vw,97px)}
+}
+@media(max-width:760px){
+ .prmain .overline{margin:19px 0 0;font-size:9px;gap:4px}
+ .overline-path{gap:5px}
+ .prhero{padding:14px 0 16px;gap:9px}
+ .prhero h1{font-size:clamp(49px,13vw,94px)}
+ .prfacts{font-size:12px;padding-left:9px;margin-bottom:3px;white-space:nowrap;letter-spacing:-.04em}
+ .price-source{margin:0 0 14px;font-size:11px;gap:3px}
+ .catalog{display:block;padding-top:11px}
+ .catbar{display:none}
+ .price-controls{padding:8px 0 12px}
+ .mobilecat{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:0 0 7px}
+ .prmain .mobilecat>span{font-size:10px;color:var(--muted)}
+ .mobilecat select{min-width:0;min-height:44px;border:1px solid var(--line);background:#fff;font-size:16px;border-radius:0;padding:7px 8px;width:100%}
+ .searchbox{gap:8px;padding:0 0 3px}
+ .searchbox svg{width:20px;height:20px}
+ .searchbox input{font-size:16px;min-height:44px}
+ .prmain .results{font-size:9px;padding-top:7px}
+ .prtitle h2{font-size:clamp(25px,6.6vw,35px)}
+ .prrow,.labels{grid-template-columns:minmax(0,1fr) max-content 44px;gap:6px}
+ .prmain .labels{font-size:9px;padding:11px 5px 7px}
+ .prrow{font-size:13px;min-height:52px;padding:3px 5px}
+ .price-value{font-size:14px}
+ .price-value .unit{font-size:10px}
+ .price-value .unknown{font-size:12px}
+ .prgroup{margin-bottom:26px}
+ .help{margin-bottom:30px;flex-wrap:wrap}
+ .help .btn{margin-top:3px}
+}
+@media(max-width:390px){
+ .prmain .overline{font-size:9px;gap:5px}
+ .overline-path span:last-child{white-space:nowrap}
+ .prhero{align-items:flex-end;gap:8px}
+ .prhero h1{font-size:clamp(48px,13vw,55px);max-width:70%}
+ .prfacts{font-size:10px;line-height:1.4;padding-left:7px;white-space:normal;max-width:85px}
+ .prrow{font-size:13px;gap:5px}
+ .prrow .book svg{width:15px;height:15px}
+ .price-value{font-size:13px}
+ .price-value .unknown{font-size:11px}
+ .prtitle h2{font-size:25px}
+}
+@media(max-height:460px){
+ .price-controls{position:static}
+ .catbar{position:static;max-height:none;overflow:visible}
+}
+@media(prefers-reduced-motion:no-preference){
+ .prhero,.price-animate .prgroup{animation:price-enter .18s ease-out both}
+ @keyframes price-enter{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .prhero,.prgroup,.prrow,.prrow .book,.prrow .book svg{animation:none!important;transition:none!important}
+ .prrow:hover,.prrow:has(.book:focus-visible),.prrow:hover .book svg,.prrow .book:active svg{transform:none}
+}
+.prrow .book{scroll-margin-top:90px;scroll-margin-bottom:80px}
+@media(max-width:760px){.prrow .book{scroll-margin-top:145px}}
+.prgroup{scroll-margin-top:90px}
+@media(max-width:760px){.prgroup{scroll-margin-top:145px}}
+
+/* The script fills the catalogue after the first paint. Keep the following
+   contact block and footer below the fold until the real rows are available. */
+#price-list:empty{min-height:100vh}
+noscript:has(a) + #price-list:empty{min-height:0}

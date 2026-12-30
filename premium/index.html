@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111313" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="AUTO / CONCEPT — самостоятельная дизайн-концепция автосервиса: услуги, условные цены и запись без отправки." 
+    />
+    <title>AUTO / CONCEPT — автосервис</title>
+    <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/fonts/oswald.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="assets/images/team.webp" as="image" />
+    <!-- CSS загружается сверху вниз: основа, адаптивность, анимации, стили плеера и прайса. -->
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/interactions.css" />
+    <link rel="stylesheet" href="css/photo-gallery.css" />
+    <link rel="stylesheet" href="css/catalog.css" />
+    <link rel="stylesheet" href="css/location.css" />
+    <!-- JS: сначала внешние библиотеки, затем настройки и логика. defer ждёт разбора HTML. -->
+    <script defer src="js/photo-gallery.js"></script>
+    <script defer src="js/catalog-data.js"></script>
+    <script defer src="js/site-ui.js"></script>
+    <script defer src="js/catalog.js"></script>
+  </head>
+  <body>
+    <!-- 1. Библиотека SVG-иконок. use href="#..." подключает символ по ID. -->
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="brand" viewBox="0 0 64 42"><path d="M32 2 62 40H49L32 16 15 40H2Z M24 33H40L45 40H19Z" fill="currentColor"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="talk" viewBox="0 0 24 24">
+        <path
+          d="M21.5 11.6a9.3 9.3 0 0 1-9.6 9.1 11 11 0 0 1-4.1-.8L2 21.5l1.7-5.3A8.8 8.8 0 0 1 2.4 11.6a9.6 9.1 0 0 1 19.1 0Z"
+        />
+        <path d="M7.9 11.8h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5" />
+      </symbol>
+      <symbol id="tel" viewBox="0 0 24 24">
+        <path
+          d="m8.2 3.2 2 4.6c.2.6.1 1.1-.3 1.6l-1.6 1.7a15.4 15.4 0 0 0 4.7 4.7l1.8-1.7c.5-.5 1-.5 1.6-.3l4.4 1.9c.7.3 1 1 1 1.7l-.5 2.5c-.2 1.2-1.2 2-2.5 1.9C9.6 21 3 14.4 2.3 5.2c-.1-1.2.7-2.2 1.9-2.4l2.4-.5c.7-.1 1.3.2 1.6.9Z"
+        />
+      </symbol>
+      <symbol id="star" viewBox="0 0 20 20">
+        <path
+          d="m10 0 2.9 6.4 7.1.9-5.3 4.9 1.4 7-6.1-3.6-6.1 3.6 1.4-7L0 7.3l7.1-.9Z"
+          stroke="none"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M6.5 4c0-.8.8-1.2 1.5-.8L21 11a1.2 1.2 0 0 1 0 2L8 20.8c-.7.4-1.5 0-1.5-.8Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="7.5" y="7" width="13.5" height="14.5" rx="2.5" />
+        <path d="M4 16H3V4a2 2 0 0 1 2-2h10v1.5" />
+      </symbol>
+      <symbol id="tg" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M21.9 3.5c.9-.3 1.6.2 1.4 1.5l-3.5 15.8c-.2 1.2-1 1.6-2 1l-6.1-4.5-3 2.9c-.3.3-.6.5-1.1.5l.5-6.2L19.6 4.9c.5-.5-.1-.7-.7-.3L5.1 13.3l-5-1.6c-1.1-.4-1.1-1.1.3-1.6Z"
+          transform="translate(1 1) scale(.93)"
+        />
+      </symbol>
+      <symbol id="wa" viewBox="0 0 24 24">
+        <path
+          d="M21.8 11.8a9.8 9.8 0 0 1-9.9 9.8 10 10 0 0 1-4.8-1.2L2 21.8l1.5-5a9.7 9.7 0 0 1-1.3-5A9.8 9.8 0 1 1 21.8 11.8Z"
+        />
+        <path
+          d="M8.1 6.7h1.2l1.3 3.1-1.2 1.5q1 2.1 3.6 3.2l1.2-1.5 3.3 1.4q0 3-3.1 3c-3.2-.3-7.5-4.1-7.8-7.5Q6.5 8 8.1 6.7Z"
+          stroke="none"
+          fill="currentColor"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#services">К списку услуг</a>
+    <!-- 2. Шапка: логотип, навигация, телефон, мобильное меню. -->
+    <header class="mast">
+      <div class="edge bar">
+        <a class="wordmark" href="#start" aria-label="AUTO / CONCEPT, в начало"
+          ><svg aria-hidden="true"><use href="#brand" /></svg><span>AUTO / CONCEPT</span></a
+        >
+        <nav id="navigation" aria-label="Основное меню">
+          <a href="#start">Как работаем</a
+          ><a href="#price-list">Услуги и цены</a><a href="#contacts">Контакты</a>
+        </nav>
+        <span class="phone">Портфолио · Демо</span>
+        <a class="route chip" href="#contacts"><svg class="icon"><use href="#pin" /></svg>О проекте</a>
+        <button
+          class="burger"
+          type="button"
+          aria-controls="navigation"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          ><i></i><i></i
+        ></button>
+      </div>
+    </header>
+    <main>
+      <!-- 3. Первый экран: фотографии автоматически меняются по таймеру. -->
+      <section class="story" id="start" aria-label="Концепция сайта автосервиса">
+        <div class="stage photo-stage">
+          <div class="camera" aria-hidden="true">
+            <img class="shot is-active" src="assets/images/team.webp" alt="" fetchpriority="high" />
+            <img class="shot" src="assets/images/inspection.webp" alt="" />
+            <img class="shot" src="assets/images/sockets.webp" alt="" />
+            <img class="shot" src="assets/images/ratchet.webp" alt="" />
+            <img class="shot" src="assets/images/pads.webp" alt="" />
+            <img class="shot" src="assets/images/disc.webp" alt="" />
+            <img class="shot" src="assets/images/torque.webp" alt="" />
+            <img class="shot" src="assets/images/ready.webp" alt="" />
+          </div>
+          <div class="shade"></div>
+          <span class="demo-label">Концепция для портфолио · стоковые фото</span>
+          <div class="edge center">
+            <div class="intro">
+              <span class="rating"><strong>DESIGN CONCEPT</strong><span>Portfolio project</span></span>
+              <div class="titling">
+                <div class="scene current">
+                  <h1>Автосервис<br /><em>нового формата</em></h1>
+                  <p>Диагностика, ремонт и обслуживание<br />легковых автомобилей</p>
+                </div>
+              </div>
+              <button class="button bright book" type="button"
+                ><svg class="icon"><use href="#talk" /></svg
+                ><span>Записаться на ремонт</span></button
+              >
+            </div>
+          </div>
+          <!-- Управление фотогалереей: пауза и выбор фотографии. -->
+          <div class="edge console" role="group" aria-label="Управление фотогалереей">
+            <button
+              class="play"
+              type="button"
+              aria-label="Приостановить смену фотографий"
+              title="Приостановить смену фотографий"
+              ><svg class="icon"><use href="#pause" /></svg
+            ></button>
+            <div class="chapters">
+              <button type="button" data-slide="0" aria-current="step"
+                ><span>В цехе</span></button
+              >
+              <button type="button" data-slide="1"><span>Диагностика</span></button>
+              <button type="button" data-slide="2"><span>Колёса</span></button>
+              <button type="button" data-slide="3"><span>Тормоза</span></button>
+              <button type="button" data-slide="4"><span>Готово</span></button>
+            </div>
+            <span class="photo-caption" aria-hidden="true">В цехе</span>
+          </div>
+        </div>
+      </section>
+      <!-- 4. Основные направления. data-shot выбирает фото из первого экрана. -->
+      <section class="edge services" id="services" aria-labelledby="service-title">
+        <div class="service-lead">
+          <span class="tag">AUTO / CONCEPT</span>
+          <h2 id="service-title">Услуги</h2>
+          <div class="service-photo"
+            ><img
+              src="assets/images/inspection.webp"
+              alt="Мастера осматривают двигатель в цехе"
+              loading="lazy"
+              id="detail-image"
+          /></div>
+        </div>
+        <div class="catalog">
+          <details open data-shot="1">
+            <summary
+              >Диагностика<svg class="icon"><use href="#plus" /></svg
+            ></summary>
+            <p
+              >Считываем ошибки, проверяем ходовую часть и осматриваем двигатель с помощью
+              эндоскопа.</p
+            >
+            <button class="request" type="button"
+              ><svg class="icon"><use href="#talk" /></svg>Записаться</button
+            >
+          </details>
+          <details data-shot="3">
+            <summary
+              >Техобслуживание<svg class="icon"><use href="#plus" /></svg
+            ></summary>
+            <p
+              >Меняем моторное масло, приводной ремень, ролики и ремень ГРМ. Для подбора
+              расходников укажите модель и год выпуска машины.</p
+            >
+            <button class="request" type="button"
+              ><svg class="icon"><use href="#talk" /></svg>Записаться</button
+            >
+          </details>
+          <details data-shot="4">
+            <summary
+              >Ремонт ходовой<svg class="icon"><use href="#plus" /></svg
+            ></summary>
+            <p
+              >Ищем причину стука в подвеске, проверяем рычаги и ремонтируем гидроусилитель
+              руля.</p
+            >
+            <button class="request" type="button"
+              ><svg class="icon"><use href="#talk" /></svg>Записаться</button
+            >
+          </details>
+          <details data-shot="3">
+            <summary
+              >Ремонт двигателя<svg class="icon"><use href="#plus" /></svg
+            ></summary>
+            <p
+              >Ремонтируем двигатель и головку блока цилиндров, чистим форсунки и устраняем
+              неисправности системы охлаждения.</p
+            >
+            <button class="request" type="button"
+              ><svg class="icon"><use href="#talk" /></svg>Записаться</button
+            >
+          </details>
+          <details data-shot="2">
+            <summary
+              >Автоэлектрика<svg class="icon"><use href="#plus" /></svg
+            ></summary>
+            <p
+              >Проверяем электрооборудование, ремонтируем стартеры и генераторы,
+              устанавливаем парктроники.</p
+            >
+            <button class="request" type="button"
+              ><svg class="icon"><use href="#talk" /></svg>Записаться</button
+            >
+          </details>
+          <details data-shot="6">
+            <summary
+              >Шиномонтаж<svg class="icon"><use href="#plus" /></svg
+            ></summary>
+            <p
+              >Работаем с колёсами легковых автомобилей и мотоциклов. Напишите размер шин,
+              чтобы уточнить стоимость.</p
+            >
+            <button class="request" type="button"
+              ><svg class="icon"><use href="#talk" /></svg>Записаться</button
+            >
+          </details>
+        </div>
+      </section>
+      <!-- 5. Каталог с ценами. JS подставляет список из js/catalog-data.js в #pb-results. -->
+      <section id="price-list" class="pricebook" aria-labelledby="price-title">
+        <div class="edge">
+          <div class="pb-heading">
+            <div>
+              <span class="pb-kicker">Прайс-лист автосервиса</span>
+              <h2 id="price-title">Работы <em>и цены</em></h2>
+            </div>
+            <p
+              >Выберите направление или найдите работу по названию. Нажмите на услугу, чтобы
+              подготовить сообщение для записи.</p
+            >
+          </div>
+
+          <div class="pb-layout" data-pb-app hidden>
+            <aside class="pb-filters" aria-label="Фильтр по направлению">
+              <h3 class="pb-label pb-desktop-label">Направления</h3>
+              <div class="pb-groups" role="group" aria-label="Направления работ"></div>
+              <label class="pb-mobile-filter" for="pb-group"
+                ><span class="pb-label">Направление</span>
+                <span class="pb-select-wrap"
+                  ><select id="pb-group"></select
+                  ><span aria-hidden="true">⌄</span></span
+                >
+              </label>
+            </aside>
+
+            <div class="pb-panel">
+              <label class="pb-label" for="pb-query">Поиск по услугам</label>
+              <div class="pb-search">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+                <input
+                  id="pb-query"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Например, замена масла"
+                  aria-controls="pb-results"
+                />
+                <button class="pb-clear" type="button" aria-label="Очистить поиск" hidden
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="m6 6 12 12M18 6 6 18" /></svg
+                ></button>
+              </div>
+              <div class="pb-info">
+                <span
+                  class="pb-count"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></span>
+                <label class="pb-size" for="pb-wheel" hidden
+                  >Диаметр колёс
+                  <span class="pb-select-wrap"
+                    ><select id="pb-wheel" aria-controls="pb-results"></select
+                    ><span aria-hidden="true">⌄</span></span
+                  >
+                </label>
+              </div>
+              <div id="pb-results" aria-label="Список услуг"></div>
+              <div class="pb-empty" hidden>
+                <h3>Услуга не найдена</h3>
+                <p>Попробуйте другое название или посмотрите весь каталог.</p>
+                <button type="button" class="pb-reset">Сбросить фильтры</button>
+              </div>
+              <button type="button" class="pb-more" hidden>Показать ещё</button>
+            </div>
+          </div>
+
+          <div class="pb-footnote"><p>Условные демонстрационные цены. Не являются предложением услуг.</p></div><noscript><p>Для поиска и фильтров включите JavaScript.</p></noscript>
+        </div>
+      </section>
+
+      <!-- 6. Контакты и подвал. -->
+      <section id="contacts" class="contacts" aria-labelledby="contacts-title">
+        <div class="edge contact-layout"><div><span class="tag">О проекте</span><h2 id="contacts-title">Автосервис<br>как концепция</h2><p>Самостоятельный проект для портфолио. Не представляет действующую организацию.</p><a class="button bright" href="#price-list">Посмотреть каталог</a></div><div class="direct"><p>Попробуйте форму записи: выберите услугу и подготовьте черновик без отправки данных.</p><a class="chip" href="#start">Вернуться наверх</a></div></div><!-- Карта и карточка Яндекс: не запрашиваем геолокацию посетителя. -->
+        <div class="edge location-grid"><article class="location-card map-card"><header class="location-top"><svg class="icon"><use href="#pin" /></svg><h3>Схема визита</h3><span>Демо</span></header><div class="map-panel" id="location-map"><img src="assets/icons/location.svg" alt="Условная схема подъезда к мастерской" style="width:100%;height:100%;object-fit:cover"></div><p class="map-disclosure">Иллюстративная схема, не реальный адрес.</p></article><article class="location-card feedback-card"><header class="location-top"><svg class="icon"><use href="#talk" /></svg><h3>Клиентский путь</h3></header><div class="feedback-content"><div class="feedback-eyebrow">01 — 03 · демонстрация</div><h4>От заявки до результата</h4><p>Выбор работы, подготовка заявки, согласование обслуживания. В этом демо сообщение не отправляется.</p><div class="feedback-actions"><a class="button bright" href="#price-list">Выбрать услугу</a></div></div></article></div><footer class="edge">
+          <a class="wordmark" href="#start" aria-label="AUTO / CONCEPT, в начало"
+            ><svg aria-hidden="true"><use href="#brand" /></svg><span>AUTO / CONCEPT</span></a
+          >
+          <small>Самостоятельная дизайн-концепция для портфолио. Стоковые иллюстрации, условные цены, без реальной записи. <a href="credits.html">Источники фото</a>.</small>
+          <a href="#start">Наверх</a>
+        </footer>
+      </section>
+    </main>
+    <!-- 7. Форма записи. Готовит текст сообщения, но не отправляет его автоматически. -->
+    <dialog id="booking" aria-labelledby="booking-title">
+      <div class="sheet">
+        <button type="button" class="dismiss" aria-label="Закрыть"
+          ><svg class="icon"><use href="#close" /></svg
+        ></button>
+        <span class="tag">AUTO / CONCEPT</span>
+        <h2 id="booking-title">Запись в сервис</h2>
+        <p>Демонстрационная форма. Черновик создаётся локально и никуда не отправляется.</p>
+        <label for="job">Услуга</label>
+        <div class="select"
+          ><select id="job"
+            ><option value="">Нужна консультация</option></select
+          ></div
+        >
+        <label for="car">Автомобиль <span>по желанию</span></label>
+        <input
+          id="car"
+          maxlength="70"
+          placeholder="Например, Hyundai Solaris, 2019"
+          autocomplete="off"
+        />
+        <label for="symptom">Что беспокоит? <span>по желанию</span></label>
+        <textarea
+          id="symptom"
+          rows="2"
+          maxlength="280"
+          placeholder="Например, вибрация при торможении"
+        ></textarea>
+        <div class="options"><button type="button" class="button chat preview"><svg class="icon"><use href="#talk" /></svg>Предпросмотр заявки</button></div><p id="preview-status" aria-live="polite"></p>
+        <div class="backup"
+          ><span>Без отправки данных</span
+          ><button class="copy" type="button"
+            ><svg class="icon"><use href="#copy" /></svg
+            ><span aria-live="polite">Скопировать текст</span></button
+          ></div
+        >
+        <textarea aria-label="Текст для копирования" hidden readonly id="manual"></textarea>
+        
+      </div>
+    </dialog>
+  </body>
+</html>

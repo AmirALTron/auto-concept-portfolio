@@ -1,0 +1,43 @@
+/* Фотогалерея: один экран, мягкое растворение, обычная прокрутка. */
+.photo-stage .camera { inset: 0; mask-image: none; -webkit-mask-image: none; }
+.photo-stage .shot { opacity: 0; z-index: 0; transition: opacity .85s ease; }
+.photo-stage .shot.is-previous { opacity: 1; z-index: 1; transition: none; }
+.photo-stage .shot.is-active { opacity: 1; z-index: 2; }
+.photo-stage .shot[src$="torque.webp"] { object-position: 63% 48%; }
+.photo-stage .shot[src$="inspection.webp"] { object-position: 65% 45%; }
+.photo-stage .shot[src$="disc.webp"] { object-position: 61% 50%; }
+.photo-stage .shade {
+  background: linear-gradient(90deg, #090d0de8 0%, #090d0d98 32%, transparent 76%),
+    linear-gradient(180deg, #090d0d9c, transparent 26%, transparent 64%, #090d0dcb);
+}
+.photo-stage .scene h1 { font-size: clamp(2.8rem, min(7.5vw, 13svh), 8rem); }
+.photo-stage .intro { gap: clamp(14px, 3svh, 36px); }
+.demo-label {
+  position: absolute; top: calc(var(--head) + 1rem); right: var(--edge);
+  font-size: .73rem; color: #eef4ed; background: #17201dd9;
+  border: 1px solid #ffffff27; padding: .5em .9em; border-radius: 4px;
+}
+.photo-stage .chapters button[aria-current] { --fill: 1; }
+.photo-caption { display: none; }
+@media (max-width: 760px) {
+  .photo-stage .camera { inset: var(--head) 0 0; height: auto; width: 100%; }
+  .photo-stage .shade { background: linear-gradient(180deg, #090d0d26 12%, transparent 28%, #090d0d88 48%, #090d0dec 80%, #090d0d); }
+  .photo-stage .center { align-items: flex-end; }
+  .photo-stage .intro { margin: 0 0 4px; gap: clamp(10px, 1.8svh, 20px); }
+  .photo-stage .scene { gap: 12px; }
+  .photo-stage .scene h1 { font-size: clamp(32px, min(12.4vw, 8svh), 62px); line-height: 1.02; }
+  .photo-stage .scene p { min-height: 0; font-size: clamp(14px, 3.8vw, 17px); max-width: 23em; }
+  .photo-stage .book { width: 100%; min-height: 48px; justify-content: center; }
+  .photo-stage .console { padding: 8px 0 max(12px, env(safe-area-inset-bottom)); gap: 12px; }
+  .photo-stage .chapters { gap: 7px; }
+  .photo-stage .chapters button { min-height: 44px; }
+  .photo-stage .chapters button span { height: 3px; font-size: 0; }
+  .photo-stage .chapters button span::before { display: block; content: ''; height: 3px; border-radius: 2px; background: #ffffff65; }
+  .photo-stage .chapters button[aria-current] span::before { background: var(--accent); }
+  .photo-stage .chapters button::before, .photo-stage .chapters button::after,
+  .photo-stage .chapters button span::after { display: none; }
+  .photo-caption { display: block; font-size: .75rem; white-space: nowrap; color: #e2e8de; }
+  .demo-label { top: calc(var(--head) + 10px); right: var(--edge); font-size: .66rem; }
+}
+@media (max-width: 420px) { .photo-stage .rating { font-size: .73rem; } }
+@media (prefers-reduced-motion: reduce) { .photo-stage .shot { transition: none; } }
